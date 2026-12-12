@@ -1,0 +1,384 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper, #f9f7f6);
+  color: var(--ink, #141414);
+}
+
+.blinds {
+  position: absolute;
+  inset: 0;
+  background: url('/sites/drape-studio/blinds.webp') 28% 38% / auto 190% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0 var(--g, 4vw);
+  display: flex;
+  justify-content: space-between;
+}
+
+.gridLines i { width: 1px; background: rgb(20 20 20 / 7%); }
+
+.ticks {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 9px;
+  line-height: 1;
+  color: #b5aeab;
+}
+
+.ticksLeft { left: calc(var(--g, 4vw) * .32); }
+.ticksRight { right: calc(var(--g, 4vw) * .32); }
+
+.heading {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.globe { height: var(--screen, 100svh); min-height: 600px; view-timeline-name: --globe-view; }
+
+.globeCopy {
+  position: absolute;
+  inset: 8.3% 0 auto;
+  text-align: center;
+  z-index: 2;
+}
+
+.globeCopy p {
+  margin: 14px auto 0;
+  max-width: min(300px, 86%);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--soft, #6d6d6d);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  height: 46px;
+  margin-top: 18px;
+  padding: 4px 5px 4px 18px;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 40px;
+  background: #fff;
+  color: #141414;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 4%);
+}
+
+.pill span {
+  display: grid;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #141414;
+  color: #fff;
+  transition: transform .45s ease;
+}
+
+.pill:hover span { transform: rotate(45deg); }
+
+.earth {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  width: min(81vw, 1170px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+
+.earth > img {
+  border-radius: 50%;
+  object-fit: cover;
+  filter: contrast(1.04);
+}
+
+.pin {
+  position: absolute;
+  left: var(--map-x);
+  top: var(--map-y);
+  width: 30px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  opacity: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #222, 0 6px 14px rgb(0 0 0 / 35%);
+}
+
+.pin::after {
+  content: '';
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red, #e8463c);
+}
+
+.placeCard {
+  position: absolute;
+  left: calc(var(--map-x) + var(--card-x) * clamp(.55, 85vw / 1200px, 1));
+  top: calc(var(--map-y) + var(--card-y));
+  width: clamp(170px, 15.6vw, 226px);
+  padding: 15px 16px 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #141414;
+  opacity: 0;
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 45%);
+}
+
+.placeCard h3 {
+  margin-bottom: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.placeCard p { font-size: 11.5px; line-height: 1.42; color: #5a5a5a; }
+
+.visiblePlace .pin {
+  animation: pinIn .6s cubic-bezier(.2, .7, .2, 1) calc(100ms + var(--place-delay)) both;
+}
+
+.visiblePlace .placeCard {
+  animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) calc(200ms + var(--place-delay)) both;
+}
+
+@keyframes pinIn { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+
+.tabs {
+  position: absolute;
+  left: max(14%, calc(50% - 520px));
+  right: max(14%, calc(50% - 520px));
+  bottom: 3.6%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 6vw, 110px);
+  color: #fff;
+}
+
+.tabs button {
+  position: relative;
+  border-bottom: 1px solid rgb(255 255 255 / 30%);
+  padding: 8px 0 9px;
+  opacity: .6;
+  cursor: pointer;
+  text-align: left;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  transition: opacity .25s ease;
+}
+
+.tabs button:last-child { text-align: right; }
+.tabs button:is(:hover, :focus-visible, [aria-selected='true']) { opacity: 1; }
+.tabs small { display: block; margin-top: 9px; font-size: 10px; font-weight: 400; opacity: .8; }
+
+.tabProgress, .tabUnderline {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #fff;
+  transform-origin: left;
+}
+
+.tabProgress { animation: tabProgress 5s linear both; }
+@keyframes tabProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.contact {
+  height: calc(var(--screen, 100svh) * 1.05);
+  min-height: 620px;
+  view-timeline-name: --contact-view;
+}
+
+.contactHeading { position: absolute; inset: 8.6% 0 auto; text-align: center; }
+.contactHeading em { color: var(--red, #e8463c); font-style: normal; }
+
+.orbCluster {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: clamp(300px, 33.4vw, 480px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 30px 40px rgb(90 10 20 / 28%));
+}
+
+.orb {
+  position: absolute;
+  aspect-ratio: 1;
+  width: 50%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #5a0d14;
+}
+
+.orb::before, .orb::after { content: ''; position: absolute; }
+
+.orb::before {
+  width: 300%;
+  height: 300%;
+  background: url('/sites/drape-studio/hero.webp') var(--orb-crop) / cover no-repeat;
+  filter: saturate(1.35) contrast(1.15) brightness(.92);
+  top: var(--orb-y);
+  left: var(--orb-x);
+}
+
+.orb::after {
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(60% 55% at 32% 26%, rgb(255 220 220 / 22%), transparent 60%), radial-gradient(85% 85% at 50% 50%, transparent 58%, rgb(30 0 4 / 60%));
+  box-shadow: inset 0 -14px 30px rgb(20 0 3 / 35%);
+}
+
+.orbTop { left: 25%; top: 1%; --orb-x: 0%; --orb-y: 0%; --orb-crop: 20% 10%; }
+.orbRight { left: 46%; top: 37%; --orb-x: -40%; --orb-y: -60%; --orb-crop: 90% 40%; }
+.orbLeft { left: 4%; top: 37%; --orb-x: -80%; --orb-y: 0%; --orb-crop: 30% 95%; }
+
+.contactLink {
+  position: absolute;
+  inset: 30%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 500;
+}
+
+.contactLink span { transition: scale .35s ease; }
+.contactLink:hover span { scale: 1.08; }
+
+.metadata {
+  position: absolute;
+  inset: auto var(--g, 4vw) clamp(18px, 8.2%, 66px);
+  display: grid;
+  grid-template-columns: 19% 56% 1fr auto;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--soft, #6d6d6d);
+}
+
+.metadata b, .aboutNote b { color: var(--red, #e8463c); font-weight: 400; }
+
+.about {
+  height: calc(var(--screen, 100svh) * 1.7);
+  min-height: 900px;
+  view-timeline-name: --about-view;
+}
+
+.letterColumns {
+  position: absolute;
+  inset: calc(var(--screen, 100svh) * .16) var(--g, 4vw) 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.letterColumn:nth-child(2) { padding-top: 18vh; }
+.letterColumn:nth-child(4) { padding-top: 8vh; }
+
+.letter {
+  display: block;
+  margin-bottom: calc(var(--screen, 100svh) * .42);
+  color: var(--red, #e8463c);
+  font-size: clamp(110px, 33vw, 475px);
+  line-height: .86;
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.letterColumn:nth-child(even) .letter { text-align: right; }
+
+.aboutNote {
+  margin: clamp(16px, 3vw, 40px) 0;
+  max-width: 250px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  line-height: 1.3;
+}
+
+.aboutNote small { display: block; margin-top: 8px; color: var(--soft, #6d6d6d); font-size: .8em; line-height: 1.4; }
+
+.services {
+  display: grid;
+  gap: 2px;
+  margin: clamp(16px, 3vw, 40px) 0;
+  font-size: clamp(14px, 1.4vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -.03em;
+}
+
+.services span { margin-right: 4px; font-size: .45em; color: var(--soft, #6d6d6d); vertical-align: middle; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .globeCopy { animation: copy-rise linear both; animation-timeline: --globe-view; animation-range: entry 8% entry 68%; }
+    .globe .heading { --heading-view: --globe-view; }
+    .contact .heading { --heading-view: --contact-view; }
+    .heading .inkFirst, .heading .inkSecond { animation: ink-in linear both; animation-timeline: var(--heading-view); }
+    .heading .inkFirst { animation-range: entry 12% entry 46%; }
+    .heading .inkSecond { animation-range: entry 23% entry 58%; }
+    .orbCluster { animation: orbit linear both; animation-timeline: --contact-view; }
+    .contactLink span { animation: upright linear both; animation-timeline: --contact-view; }
+    .letterColumn { animation: letterDrift linear both; animation-timeline: --about-view; }
+    .letterColumn:nth-child(even) { animation-direction: reverse; }
+  }
+}
+
+@keyframes copy-rise { from { opacity: .25; translate: 0 24px; } to { opacity: 1; translate: none; } }
+@keyframes ink-in { from { color: #737373; } to { color: var(--ink); } }
+@keyframes orbit { from { rotate: -10deg; scale: .94; } to { rotate: 10deg; scale: 1.06; } }
+@keyframes upright { from { rotate: 10deg; } to { rotate: -10deg; } }
+@keyframes letterDrift { from { translate: 0 -30vh; } to { translate: 0 30vh; } }
+
+@media (max-width: 1040px) {
+  .placeCard { width: 160px; padding: 12px; }
+  .placeCard h3 { font-size: 15px; }
+}
+
+@media (max-width: 760px) {
+  .earth { top: 42%; width: 118vw; }
+  .placeCard { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+  .tabs { gap: 10px; }
+  .tabs small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .orbCluster { top: 58%; }
+  .metadata { display: flex; justify-content: space-between; }
+  .metadata span:nth-child(2), .metadata span:nth-child(3) { display: none; }
+  .aboutNote { font-size: 11px; }
+  .letterColumn:nth-child(2) { padding-top: 18vh; }
+  .letterColumn:nth-child(3) .aboutNote, .services { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visiblePlace .pin, .visiblePlace .placeCard { animation: none; opacity: 1; }
+  .tabProgress { animation: none; }
+  .pill span, .contactLink span, .tabs button { transition: none; }
+}
